@@ -44,5 +44,9 @@
     "data": "",
     "encoding": "utf8"
   },
-  "run": ["addField", "BOMConverter", "convert", "csvToJson", "jsonToCsv", "getFile", "writeFile"]
+  "wordToMarkdown": {
+    "path": "",
+    "output": ""
+  },
+  "run": ["addField", "BOMConverter", "convert", "csvToJson", "jsonToCsv", "getFile", "writeFile", "wordToMarkdown"]
 }

@@ -3,6 +3,7 @@ const fileOp = require("./src/js/file-op");
 const config = require('./res/config.json');
 const utils = require("./src/js/utils");
 const BOMParser = require("./src/js/BOM-parser");
+const wordMd = require("./src/js/word-to-md");
 
 /* Just run task for adding field to csv by config rules as an example
 * */
@@ -30,9 +31,15 @@ const runners = {
     writeFile: () => {
         fileOp.writeFile(config.writeFile.path, config.writeFile.data, config.writeFile.encoding);
         console.log('writeFile done');
+    },
+    wordToMarkdown: async () => {
+        const md = await wordMd.wordToMarkdown(config.wordToMarkdown.path);
+        fileOp.writeFile(config.wordToMarkdown.output, md);
+        console.log('Markdown written to', config.wordToMarkdown.output);
+        return md;
     }
 };
-x
+
 (async () => {
     for (const method of config.run) {
         if (runners[method]) {
