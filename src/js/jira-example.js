@@ -37,7 +37,7 @@ async function main() {
         // Example 2: Get ticket by URL
         console.log('\n🔗 Example 2: Get ticket by URL');
         try {
-            const ticketUrl = 'https://support.visiquate.com/browse/MLN-734';
+            const ticketUrl = `${config.jira.baseUrl}/browse/${config.jira.taskId}`;
             const ticket = await jira.getTicket(ticketUrl);
             console.log(`Ticket: ${ticket.key}`);
             console.log(`Summary: ${ticket.summary}`);
@@ -48,7 +48,7 @@ async function main() {
         // Example 3: Get ticket description
         console.log('\n📝 Example 3: Get ticket description');
         try {
-            const ticketId = 'MLN-734';
+            const ticketId = config.jira.taskId;
             const description = await jira.getTicketDescription(ticketId);
             console.log('Description (Markdown):');
             console.log(description);
@@ -59,7 +59,7 @@ async function main() {
         // Example 4: Get ticket comments
         console.log('\n💬 Example 4: Get ticket comments');
         try {
-            const ticketId = 'MLN-734';
+            const ticketId = config.jira.taskId;
             const comments = await jira.getTicketComments(ticketId, { maxResults: 5 });
             console.log(`Found ${comments.length} comments:`);
             comments.forEach((comment, index) => {
@@ -75,7 +75,7 @@ async function main() {
         // Example 5: Get ticket with all information
         console.log('\n📊 Example 5: Get complete ticket information');
         try {
-            const ticketId = 'MLN-734';
+            const ticketId = config.jira.taskId;
             const ticketWithComments = await jira.getTicketWithComments(ticketId);
             console.log(`Ticket: ${ticketWithComments.key}`);
             console.log(`Summary: ${ticketWithComments.summary}`);
