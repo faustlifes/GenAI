@@ -8,13 +8,41 @@ const fileOp = require('./file-op');
  */
 async function pdfToMarkdown(pdfPath) {
     try {
-        const buffer = fileOp.getFile(pdfPath, 'binary');
-        if (!buffer) throw new Error('Could not read PDF file');
+        // Read PDF file as Buffer (pdf-parse requires a Buffer, not a string)
+        // Use 'buffer' encoding to get a Buffer from fileOp abstraction layer
+        const buffer = fileOp.getFile(pdfPath, 'buffer');
         
-        const data = await pdfParse(buffer);
+        if (!buffer || (Buffer.isBuffer(buffer) && buffer.length === 0)) {
+            throw new Error('PDF file is empty or could not be read');
+        }
+        
+        // Parse PDF with options to handle various PDF formats
+        const options = {
+            // max: 0 means no limit on pages
+            max: 0,
+            // version: 'v1.10.100' - use specific version if needed
+        };
+        
+        let data;
+        try {
+            data = await pdfParse(buffer, options);
+        } catch (parseErr) {
+            // Provide more helpful error messages
+            if (parseErr.message && parseErr.message.includes('headersReady')) {
+                throw new Error(
+                    `PDF parsing failed: The PDF file may be corrupted, encrypted, or in an unsupported format. ` +
+                    `Original error: ${parseErr.message}`
+                );
+            }
+            throw new Error(`PDF parsing failed: ${parseErr.message}`);
+        }
         
         // Convert the extracted text to markdown
-        let markdown = data.text;
+        let markdown = data.text || '';
+        
+        if (!markdown.trim()) {
+            console.warn('Warning: PDF was parsed but no text content was extracted. The PDF may contain only images or be encrypted.');
+        }
         
         // Basic text formatting improvements
         markdown = formatTextToMarkdown(markdown);

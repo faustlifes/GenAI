@@ -33,7 +33,7 @@ async function main() {
         } catch (error) {
             console.log(`❌ Error getting ticket: ${error.message}`);
         }
-        
+     /*   
         // Example 2: Get ticket by URL
         console.log('\n🔗 Example 2: Get ticket by URL');
         try {
@@ -109,7 +109,7 @@ async function main() {
         console.log('   - useApiToken: true for API token, false for password');
         console.log('\n2. Get your API token from: https://id.atlassian.com/manage-profile/security/api-tokens');
         console.log('\n3. Replace PROJ-123 with actual ticket IDs in your Jira instance');
-    }
+    }*/
 }
 
 // Run the example

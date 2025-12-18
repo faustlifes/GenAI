@@ -23,8 +23,8 @@ describe('pdf-to-md.js', () => {
 
       const result = await pdfMd.pdfToMarkdown('test.pdf');
 
-      expect(fileOp.getFile).toHaveBeenCalledWith('test.pdf', 'binary');
-      expect(pdfParse).toHaveBeenCalledWith(mockBuffer);
+      expect(fileOp.getFile).toHaveBeenCalledWith('test.pdf', 'buffer');
+      expect(pdfParse).toHaveBeenCalledWith(mockBuffer, expect.any(Object));
       expect(result).toContain('Test Document');
       expect(result).toContain('This is a test paragraph with some content.');
     });
@@ -137,7 +137,7 @@ describe('pdf-to-md.js', () => {
     test('should handle file read errors', async () => {
       fileOp.getFile.mockReturnValue(null);
 
-      await expect(pdfMd.pdfToMarkdown('nonexistent.pdf')).rejects.toThrow('Could not read PDF file');
+      await expect(pdfMd.pdfToMarkdown('nonexistent.pdf')).rejects.toThrow('PDF file is empty or could not be read');
     });
 
     test('should handle PDF parsing errors', async () => {
@@ -148,6 +148,18 @@ describe('pdf-to-md.js', () => {
       pdfParse.mockRejectedValue(parsingError);
 
       await expect(pdfMd.pdfToMarkdown('invalid.pdf')).rejects.toThrow('Invalid PDF format');
+    });
+
+    test('should handle headersReady error with helpful message', async () => {
+      const mockBuffer = Buffer.from('mock pdf content');
+      const parsingError = new Error('Cannot read properties of null (reading \'headersReady\')');
+
+      fileOp.getFile.mockReturnValue(mockBuffer);
+      pdfParse.mockRejectedValue(parsingError);
+
+      await expect(pdfMd.pdfToMarkdown('corrupted.pdf')).rejects.toThrow(
+        'PDF parsing failed: The PDF file may be corrupted, encrypted, or in an unsupported format'
+      );
     });
 
     test('should handle general conversion errors', async () => {

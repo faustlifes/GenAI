@@ -4,7 +4,7 @@ const config = require('./res/config.json');
 const utils = require("./src/js/utils");
 const BOMParser = require("./src/js/BOM-parser");
 const wordMd = require("./src/js/word-to-md");
-
+const pdfMd = require("./src/js/pdf-to-md");
 /* Just run task for adding field to csv by config rules as an example
 * */
 console.log('time start: ', new Date().toString());
@@ -36,6 +36,12 @@ const runners = {
         const md = await wordMd.wordToMarkdown(config.wordToMarkdown.path);
         fileOp.writeFile(config.wordToMarkdown.output, md);
         console.log('Markdown written to', config.wordToMarkdown.output);
+        return md;
+    },
+    pdfToMarkdown: async () => {
+        const md = await pdfMd.pdfToMarkdown(config.pdfToMarkdown.path);
+        fileOp.writeFile(config.pdfToMarkdown.output, md);
+        console.log('Markdown written to', config.pdfToMarkdown.output);
         return md;
     }
 };
