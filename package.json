@@ -12,6 +12,8 @@
   "dependencies": {
     "mammoth": "^1.11.0",
     "pdf-parse": "^1.1.1",
+    "sharp": "^0.33.2",
+    "tesseract.js": "^5.0.4",
     "turndown": "^7.2.1"
   },
   "devDependencies": {

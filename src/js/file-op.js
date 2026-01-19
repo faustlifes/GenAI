@@ -25,11 +25,15 @@ function convert(filePath, separator = ',') {
 /**
  * Reads file from local machine path
  * @param {string} filePath
- * @param {string} [encoding='utf8']
- * @returns {string|null}
+ * @param {string|null} [encoding='utf8'] - Encoding type. Use null or 'buffer' to return a Buffer
+ * @returns {string|Buffer|null}
  */
 function getFile(filePath = '', encoding = 'utf8') {
     try {
+        // If encoding is null or 'buffer', return a Buffer
+        if (encoding === null || encoding === 'buffer') {
+            return fs.readFileSync(filePath);
+        }
         return fs.readFileSync(filePath, encoding);
     } catch (err) {
         console.error(`Error reading file (${filePath}):`, err);

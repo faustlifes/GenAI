@@ -48,5 +48,15 @@
     "path": "",
     "output": ""
   },
-  "run": ["addField", "BOMConverter", "convert", "csvToJson", "jsonToCsv", "getFile", "writeFile", "wordToMarkdown"]
+  "pngToDrawio": {
+    "path": "",
+    "output": "",
+    "options": {
+      "ocrLanguage": "eng",
+      "shapeDetectionSensitivity": 0.5,
+      "minTextSize": 10,
+      "preserveImage": false
+    }
+  },
+  "run": ["addField", "BOMConverter", "convert", "csvToJson", "jsonToCsv", "getFile", "writeFile", "wordToMarkdown", "pngToDrawio"]
 }

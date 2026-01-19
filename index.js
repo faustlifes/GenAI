@@ -4,6 +4,7 @@ const config = require('./res/config.json');
 const utils = require("./src/js/utils");
 const BOMParser = require("./src/js/BOM-parser");
 const wordMd = require("./src/js/word-to-md");
+const pngDrawio = require("./src/js/png-to-drawio");
 
 /* Just run task for adding field to csv by config rules as an example
 * */
@@ -37,6 +38,12 @@ const runners = {
         fileOp.writeFile(config.wordToMarkdown.output, md);
         console.log('Markdown written to', config.wordToMarkdown.output);
         return md;
+    },
+    pngToDrawio: async () => {
+        const drawioXml = await pngDrawio.pngToDrawio(config.pngToDrawio.path, config.pngToDrawio.options || {});
+        fileOp.writeFile(config.pngToDrawio.output, drawioXml);
+        console.log('DrawIO XML written to', config.pngToDrawio.output);
+        return drawioXml;
     }
 };
 
